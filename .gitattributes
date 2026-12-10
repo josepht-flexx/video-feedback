@@ -1,0 +1,2 @@
+# Every text file keeps the same line endings on every computer, so copies are identical.
+* text=auto eol=lf

@@ -1,0 +1,6 @@
+# Test videos and sound: large, and not part of the tool.
+sample/
+# Local settings for the editor and the host.
+.claude/
+.vercel/
+node_modules/

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video Feedback</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ START SCREEN ============ -->
+<div id="start">
+  <div class="card">
+    <h1><span data-ic="film" data-size="34"></span> Video Feedback</h1>
+    <p class="sub">Drop in a video, mark what to change, send your editor a PDF.</p>
+
+    <label id="drop">
+      <input type="file" id="file" accept="video/*" hidden>
+      <div class="big" data-ic="upload" data-size="46"></div>
+      <b>Drop your video here</b>
+      <span>or click to choose · MP4 works best · up to 1 hour</span>
+    </label>
+    <p id="startErr" class="err" hidden></p>
+    <div id="recent" hidden>
+      <h3>Pick up where you left off</h3>
+      <ul id="recentList"></ul>
+    </div>
+
+    <!-- Not shown: every video uses these settings (Auto shape, everything on, most scenes). The code still reads them. -->
+    <div id="startOpts" hidden>
+    <h3>Video shape</h3>
+    <div class="seg" id="oOrient">
+      <label><input type="radio" name="orient" value="auto" checked><span>Auto</span></label>
+      <label><input type="radio" name="orient" value="h"><span>Horizontal</span></label>
+      <label><input type="radio" name="orient" value="v"><span>Vertical</span></label>
+    </div>
+
+    <h3>What should it do?</h3>
+    <div class="opts">
+      <label class="sw"><input type="checkbox" id="oScenes" checked><i></i><span><b>Split into scenes</b><small>A screenshot every time the picture changes</small></span></label>
+      <label class="sw"><input type="checkbox" id="oSpeech" checked><i></i><span><b>Transcribe speech</b><small>Free, runs on your computer. Takes longer on long videos</small></span></label>
+      <label class="sw"><input type="checkbox" id="oOcr" checked><i></i><span><b>Read on-screen text</b><small>Shows the text under each scene</small></span></label>
+      <label class="sw"><input type="checkbox" id="oFlags" checked><i></i><span><b>Check for flags</b><small>Hard-to-read text, glitches, soft clips, repeated footage, sound and pacing</small></span></label>
+    </div>
+    <div class="sens">
+      <span>Fewer scenes</span>
+      <input type="range" id="oSens" min="1" max="9" value="9">
+      <span>More scenes</span>
+    </div>
+    </div>
+    <p class="fine"><span data-ic="lock" data-size="16"></span> Your video stays on your computer. Nothing is uploaded.</p>
+  </div>
+</div>
+
+<!-- ============ EDITOR ============ -->
+<div id="editor" hidden>
+  <header>
+    <img class="logo" style="flex:none;display:block" src="favicon.svg" alt="Video Feedback" title="Video Feedback" width="36" height="36">
+    <div class="title"><b id="vName"></b><span id="vMeta"></span></div>
+    <div id="status"></div>
+    <div class="seg small" id="layoutSeg" title="Change what is big on screen">
+      <button data-layout="side" data-ic="viewVideo" data-size="18">Big video</button>
+      <button data-layout="even" class="on" data-ic="viewEven" data-size="18">Half and half</button>
+      <button data-layout="board" data-ic="viewBoard" data-size="18">Big scenes</button>
+      <button data-layout="story" data-ic="grid" data-size="18" title="Every scene in order, with what is said">Storyboard</button>
+    </div>
+    <span id="pdfDone" aria-live="polite" hidden></span>
+    <button id="btnPdf" class="primary" data-ic="file"><span>Export PDF</span><i class="pfill"></i></button>
+    <span class="popw">
+      <button id="btnSettings" title="Settings" aria-label="Settings" aria-haspopup="true" aria-expanded="false"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+      <div id="settingsPop" class="pop" hidden>
+        <label class="chk"><input type="checkbox" id="snap"> Snap to grid</label>
+        <small>Shapes line up to a grid while you draw or move them.</small>
+      </div>
+    </span>
+    <button id="btnHelp" data-ic="help">Help</button>
+    <button id="btnNew" data-ic="plus">New video</button>
+  </header>
+
+  <main id="main" class="layout-even">
+    <section id="stage">
+      <div id="videoWrap">
+        <div id="frame">
+          <video id="v" playsinline></video>
+          <svg id="overlay" preserveAspectRatio="none"></svg>
+        </div>
+      </div>
+      <div id="caption" hidden><span data-ic="talk" data-size="18"></span><span id="capText"></span></div>
+
+      <div id="transport">
+        <button id="btnBack5" title="Back 5 seconds" data-ic="rewind"><small>5s</small></button>
+        <button id="btnPrevF" title="Back one frame" data-ic="stepBack"><small>Frame</small></button>
+        <button id="btnPlay" class="primary big" title="Play / pause (Space)"></button>
+        <button id="btnNextF" title="Forward one frame" data-ic="stepFwd"><small>Frame</small></button>
+        <button id="btnFwd5" title="Forward 5 seconds" data-ic="forward"><small>5s</small></button>
+        <span id="time">0:00.0 / 0:00.0</span>
+        <span class="popw">
+          <button id="btnSpeed" title="Playback speed. Click to pick one. The &lt; and &gt; keys go slower and faster" aria-haspopup="menu" aria-expanded="false">1× ▾</button>
+          <div id="speedMenu" class="pop up" role="menu" aria-label="Playback speed" hidden>
+            <button role="menuitemradio" aria-checked="false" data-speed="0.25">¼×</button><button role="menuitemradio" aria-checked="false" data-speed="0.5">½×</button><button role="menuitemradio" aria-checked="true" data-speed="1" class="on">1×</button><button role="menuitemradio" aria-checked="false" data-speed="1.5">1.5×</button><button role="menuitemradio" aria-checked="false" data-speed="2">2×</button><button role="menuitemradio" aria-checked="false" data-speed="3">3×</button>
+          </div>
+        </span>
+      </div>
+
+      <div id="tlWrap">
+        <div id="tlScroll"><div id="timeline"></div></div>
+        <div id="tlTools">
+          <!-- Not shown: drag on the timeline instead. Kept so the I and O keys still work. -->
+          <button id="btnRangeStart" hidden>Range start</button><button id="btnRangeEnd" hidden>Range end</button><button id="btnClearRange" hidden>Clear range</button>
+          <span id="tlHint" class="lbl">Drag across the timeline to pick a range.</span>
+          <span id="rangeText" class="lbl"></span>
+          <span class="grow"></span>
+          <span id="zoomBox" title="Zoom the timeline. You can also hold Ctrl and scroll on it"><span class="lbl" data-ic="search" data-size="16"> Zoom</span><input type="range" id="zoom" min="1" max="40" value="1"></span>
+        </div>
+      </div>
+
+      <div id="quick">
+        <span class="lbl">Add a note at this spot</span>
+        <div id="quickBtns"></div>
+      </div>
+
+      <div id="tools" hidden>
+        <span id="drawInfo" class="lbl"></span>
+        <button data-tool="select" class="on" title="Pick a shape. Drag it to move, drag its dots to resize" data-ic="cursor"><small>Select</small></button>
+        <button data-tool="box" title="Outline box" data-ic="box"><small>Box</small></button>
+        <button data-tool="block" title="Solid block that covers something" data-ic="block"><small>Block</small></button>
+        <button data-tool="circle" title="Circle" data-ic="circle"><small>Circle</small></button>
+        <button data-tool="arrow" title="Arrow" data-ic="arrow"><small>Arrow</small></button>
+        <span class="colors" id="colors">
+          <button data-color="#e5484d" class="on" style="background:#e5484d" title="Red"></button>
+          <button data-color="#facc15" style="background:#facc15" title="Yellow"></button>
+          <button data-color="#22c55e" style="background:#22c55e" title="Green"></button>
+          <button data-color="#111111" style="background:#111" title="Black"></button>
+          <button data-color="#ffffff" style="background:#fff" title="White"></button>
+        </span>
+        <button id="btnDelShape" title="Remove the picked shape (Delete key)" aria-disabled="true" data-ic="x"><small>Remove shape</small></button>
+      </div>
+    </section>
+
+    <aside id="panel">
+      <div id="steps" hidden aria-live="polite"></div>
+      <nav id="tabs">
+        <i id="tabLine"></i>
+        <button data-tab="notes" class="on" data-ic="note" data-size="18">Notes <em id="cNotes">0</em></button>
+        <button data-tab="scenes" data-ic="image" data-size="18">Scenes <em id="cScenes">0</em></button>
+        <button data-tab="flags" data-ic="flag" data-size="18">Flags <em id="cFlags">0</em></button>
+        <button data-tab="transcript" data-ic="talk" data-size="18">Transcript</button>
+      </nav>
+      <div id="tab-notes" class="tab"></div>
+      <div id="tab-scenes" class="tab" hidden></div>
+      <div id="tab-flags" class="tab" hidden></div>
+      <div id="tab-transcript" class="tab" hidden></div>
+    </aside>
+  </main>
+  <section id="story" hidden></section>
+</div>
+
+<dialog id="help">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><b>Find the spot.</b> Play the video or drag the red line on the timeline. Pause where something should change.</li>
+    <li><b>Add a note.</b> Press <b>Add note</b> (or Cut this, Replace clip…) under the video and type what you want.</li>
+    <li><b>Point at it.</b> Pick Box, Block, Circle or Arrow and drag on the video. Drag a shape to move it, drag its dots to resize it. To draw several in a row, double-click the tool.</li>
+    <li><b>Send it.</b> Press <b>Export PDF</b> and send the PDF to your editor.</li>
+  </ol>
+  <p class="hint">For a range (a start and an end): drag across the timeline (or press <b>I</b> at the start and <b>O</b> at the end), then add the note. Or drag the ends of a note's coloured bar on the timeline. Notes save by themselves in this browser. Made a mistake? Press Ctrl+Z, or <b>Undo</b> on the message that pops up after a delete.</p>
+  <h3>Keyboard shortcuts</h3>
+  <div class="keys">
+    <kbd>Space</kbd><span>Play / pause</span><kbd>← →</kbd><span>Back / forward 1 second (hold Shift for 5)</span>
+    <kbd>, .</kbd><span>Back / forward one frame</span><kbd>I</kbd><span>Range start</span>
+    <kbd>O</kbd><span>Range end</span><kbd>N</kbd><span>New note</span>
+    <kbd>Delete</kbd><span>Remove the picked shape</span><kbd>Ctrl Z</kbd><span>Undo</span>
+    <kbd>Esc</kbd><span>Clear the range</span><kbd>Ctrl scroll</kbd><span>Zoom the timeline</span>
+    <kbd>&lt; &gt;</kbd><span>Play slower / faster</span><kbd>Shift click</kbd><span>On the speed button: step through the common speeds</span>
+  </div>
+  <p class="hint"><b>Delete note</b> is on each note card.</p>
+  <form method="dialog"><button class="primary">Got it</button></form>
+</dialog>
+<div id="toast" role="status" hidden><span id="toastText"></span><button id="toastUndo">Undo</button><i id="toastBar"></i></div>
+
+<script>
+  // Tell the layout the video's shape so it can fill the space around it.
+  document.getElementById('v').addEventListener('loadedmetadata', e => {
+    const v = e.target;
+    if (v.videoWidth && v.videoHeight) document.getElementById('videoWrap').style.setProperty('--ar', (v.videoWidth / v.videoHeight).toFixed(4));
+  });
+</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
