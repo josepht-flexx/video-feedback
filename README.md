@@ -45,7 +45,7 @@ Every limit the checks use is in one place: `CONFIG` at the top of [src/checks.j
 
 ## Add a sign-in (optional)
 
-On Vercel, `middleware.js` can ask for one shared username and password before the tool opens. In the project's settings, add two environment variables, `SITE_USER` and `SITE_PASSWORD`, then redeploy. Leave them out and the tool stays open to anyone with the link. Other hosts ignore this file.
+On Vercel, `middleware.js` can show a sign-in screen that asks for one shared username and password before the tool opens. People stay signed in on the same browser for 30 days; changing the password signs everyone out. In the project's settings, add two environment variables, `SITE_USER` and `SITE_PASSWORD`, then redeploy. Leave them out and the tool stays open to anyone with the link. Other hosts ignore this file.
 
 ## Make it yours
 
