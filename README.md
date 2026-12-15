@@ -43,6 +43,10 @@ Every limit the checks use is in one place: `CONFIG` at the top of [src/checks.j
 | `src/store.js` | Everything the app remembers |
 | `export.js`, `src/pdf.js` | The PDF |
 
+## Add a sign-in (optional)
+
+On Vercel, `middleware.js` can ask for one shared username and password before the tool opens. In the project's settings, add two environment variables, `SITE_USER` and `SITE_PASSWORD`, then redeploy. Leave them out and the tool stays open to anyone with the link. Other hosts ignore this file.
+
 ## Make it yours
 
 Use it, change it, rename it and put your own logo on it: the [MIT licence](LICENSE) allows all of that, including commercial use. The name is in `index.html` (the title and the start screen), and the logo is `favicon.svg`. The main colours are the `--brand` values at the top of `styles.css`.
